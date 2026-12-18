@@ -1,4 +1,5 @@
 import { SallaAddProductButton } from '@salla.sa/twilight-components-react/add-product-button';
+import { isQuoteProduct, quoteUrl, useHzSettings } from '../../lib/hz';
 import { SallaButton } from '@salla.sa/twilight-components-react/button';
 import { SallaCountDown } from '@salla.sa/twilight-components-react/count-down';
 import { SallaFileUpload } from '@salla.sa/twilight-components-react/file-upload';
@@ -532,12 +533,16 @@ export function AddToCartForm({
         </section>
       ) : null}
 
+      {isQuoteProduct(product) ? (
+        <HzQuoteBox name={product.name} />
+      ) : (
       <StickyProductBar
         product={product}
         stickyAddToCart={stickyAddToCart}
         priceBump={priceBump}
         hasPreorder={hasPreorder}
       />
+      )}
 
       {product.giftable && (
         <SallaGifting
@@ -548,5 +553,26 @@ export function AddToCartForm({
         />
       )}
     </form>
+  );
+}
+
+/** Hamzah: a price-0 service is sold on request — WhatsApp quote with the service name. */
+function HzQuoteBox({ name }: { name: string }) {
+  const hz = useHzSettings();
+  return (
+    <section className="hz-quote-box" data-testid="hz-request-quote">
+      <p className="hz-quote-box__note">
+        <i className="sicon-info" aria-hidden="true" /> {hz.quoteNote}
+      </p>
+      <a
+        className="hz-quote-btn hz-quote-btn--lg"
+        href={quoteUrl(hz, name)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i className="sicon-whatsapp" aria-hidden="true" />
+        <span>اطلب تسعيرة</span>
+      </a>
+    </section>
   );
 }

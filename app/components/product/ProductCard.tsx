@@ -8,6 +8,7 @@ import { withImageFallback } from '../../lib/productImage';
 import { withPriceDash } from '../../lib/priceDash';
 import { useShowPriceAsDash } from './PriceAmount';
 import { WishlistHeartButton } from './WishlistHeartButton';
+import { isQuoteProduct, quoteUrl, useHzSettings } from '../../lib/hz';
 
 type ProductCardProps = ComponentProps<typeof EngineProductCard>;
 
@@ -38,6 +39,9 @@ type ProductCardProps = ComponentProps<typeof EngineProductCard>;
 export function ProductCard(props: ProductCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [footerEl, setFooterEl] = useState<HTMLElement | null>(null);
+  const [quoteEl, setQuoteEl] = useState<HTMLElement | null>(null);
+  const hz = useHzSettings();
+  const quote = isQuoteProduct(props.product);
   const showPriceAsDash = useShowPriceAsDash();
   const { product, isPlaceholder } = useMemo(() => {
     const withImage = withImageFallback(props.product);
@@ -50,12 +54,21 @@ export function ProductCard(props: ProductCardProps) {
     if (!root) return;
 
     const sync = () => {
+      // Hamzah: a price-0 service is sold on request — no add-to-cart, a WhatsApp quote instead.
+      if (root.dataset.hzQuote === 'true') {
+        root.querySelectorAll<HTMLElement>('salla-add-product-button').forEach((el) => {
+          el.style.display = 'none';
+        });
+      }
       root.querySelectorAll<HTMLElement>('salla-add-product-button').forEach((el) => {
         // engine ships the card button fill="outline"; make it solid + centre its spinner
         el.setAttribute('fill', 'solid');
         el.setAttribute('loader-position', 'center');
       });
 
+      if (root.dataset.hzQuote === 'true') {
+        setQuoteEl(root.querySelector<HTMLElement>('.s-product-card-content-footer'));
+      }
       const vertical = root.querySelector<HTMLElement>('.s-product-card-vertical');
       if (!vertical) return;
 
@@ -78,8 +91,23 @@ export function ProductCard(props: ProductCardProps) {
       ref={ref}
       style={{ display: 'contents' }}
       data-image-placeholder={isPlaceholder ? 'true' : undefined}
+      data-hz-quote={quote ? 'true' : undefined}
     >
       <EngineProductCard {...props} product={product} />
+      {quote &&
+        quoteEl &&
+        createPortal(
+          <a
+            className="hz-quote-btn"
+            href={quoteUrl(hz, props.product.name)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i className="sicon-whatsapp" aria-hidden="true" />
+            <span>اطلب تسعيرة</span>
+          </a>,
+          quoteEl
+        )}
       {footerEl &&
         createPortal(
           // List responses send the id as a numeric string; the wishlist holds numbers.
