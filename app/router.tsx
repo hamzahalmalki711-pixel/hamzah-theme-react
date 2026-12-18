@@ -29,6 +29,15 @@ import {
   FeaturedProductsWithSpecialProduct,
 } from './components/home/FeaturedProducts';
 import { PhotosSliderWithText } from './components/home/PhotosSliderWithText';
+import {
+  HzAudience,
+  HzDirectory,
+  HzFaq,
+  HzHero,
+  HzPlans,
+  HzReviews,
+  HzSteps,
+} from './components/home/HzBlocks';
 import { registerThemeHooks } from './hooks';
 import { ProductListSkeleton } from './components/product/ProductListSkeleton';
 
@@ -81,6 +90,14 @@ registerHomeComponents({
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
   blog: Blog,
+  // Hamzah blocks (twilight.json `home.hz-*`).
+  'hz-hero': HzHero,
+  'hz-audience': HzAudience,
+  'hz-directory': HzDirectory,
+  'hz-plans': HzPlans,
+  'hz-steps': HzSteps,
+  'hz-reviews': HzReviews,
+  'hz-faq': HzFaq,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -101,6 +118,14 @@ registerHomeComponentConfig({
   testimonial: {
     className: 's-block s-block--testimonial s-block--full-bg',
   },
+  // Hamzah blocks paint their own full-width bands.
+  'hz-hero': { className: 's-block s-block--hz s-block--hz-hero', height: '560px' },
+  'hz-audience': { className: 's-block s-block--hz' },
+  'hz-directory': { className: 's-block s-block--hz' },
+  'hz-plans': { className: 's-block s-block--hz' },
+  'hz-steps': { className: 's-block s-block--hz' },
+  'hz-reviews': { className: 's-block s-block--hz' },
+  'hz-faq': { className: 's-block s-block--hz' },
   // Lazy placements (blocks 4+): reserve the loaded blocks' height and show the
   // same SliderSkeleton the SSR path shows (sized in home-blocks.scss), not the
   // engine's 400px/200px defaults with mismatched skeletons (CLS on scroll-in).
