@@ -370,58 +370,6 @@ export const HzDirectory = memo(function HzDirectory({ data }: { data: Data }) {
 });
 
 /* ---------------------------------------------------------------- plans */
-export const HzPlans = memo(function HzPlans({ data }: { data: Data }) {
-  const hz = useHzSettings();
-  const ref = useReveal<HTMLDivElement>();
-  const plans = list<{ name?: string; price?: string; period?: string; features?: string; featured?: boolean }>(
-    data.plans
-  ).filter((p) => p.name);
-  if (!plans.length) return null;
-  return (
-    <div ref={ref} id="hz-plans" className="hz hz-sec">
-      <div className="container">
-        <div className="hz-head hz-reveal">
-          <h2 className="hz-h2">{text(data.title, 'باقات المنشآت الشهرية')}</h2>
-          {text(data.subtitle) && <p className="hz-lede">{text(data.subtitle)}</p>}
-        </div>
-        <div className="hz-plans">
-          {plans.map((p, i) => (
-            <div key={i} className={`hz-plan hz-reveal${p.featured ? ' is-best' : ''}`}>
-              {p.featured && <span className="hz-plan__badge">{text(data.best_label, 'الأكثر طلبًا')}</span>}
-              <h3>{p.name}</h3>
-              <div className="hz-plan__price">
-                <b>{p.price}</b> <small>{text(p.period, 'ر.س / شهريًا')}</small>
-              </div>
-              <ul>
-                {text(p.features)
-                  .split('\n')
-                  .map((l) => l.trim())
-                  .filter(Boolean)
-                  .map((l, j) => (
-                    <li key={j}>
-                      <i className="sicon-check" aria-hidden="true" />
-                      {l}
-                    </li>
-                  ))}
-              </ul>
-              <a
-                className={`hz-btn ${p.featured ? 'hz-btn--gold' : 'hz-btn--green'}`}
-                href={waUrl(hz.whatsapp, `السلام عليكم، أبي أشترك في باقة ${p.name} الشهرية`)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i className="sicon-whatsapp" aria-hidden="true" /> {text(data.button_label, 'اشترك عبر واتساب')}
-              </a>
-            </div>
-          ))}
-        </div>
-        {text(data.note) && <p className="hz-note">{text(data.note)}</p>}
-      </div>
-    </div>
-  );
-});
-
-/* ---------------------------------------------------------------- steps */
 export const HzSteps = memo(function HzSteps({ data }: { data: Data }) {
   const ref = useReveal<HTMLDivElement>();
   const steps = list<{ title?: string; text?: string }>(data.steps).filter((s) => s.title);
