@@ -34,7 +34,6 @@ import {
   HzDirectory,
   HzFaq,
   HzHero,
-  HzPlans,
   HzReviews,
   HzSteps,
 } from './components/home/HzBlocks';
@@ -94,7 +93,6 @@ registerHomeComponents({
   'hz-hero': HzHero,
   'hz-audience': HzAudience,
   'hz-directory': HzDirectory,
-  'hz-plans': HzPlans,
   'hz-steps': HzSteps,
   'hz-reviews': HzReviews,
   'hz-faq': HzFaq,
@@ -122,7 +120,6 @@ registerHomeComponentConfig({
   'hz-hero': { className: 's-block s-block--hz s-block--hz-hero', height: '560px' },
   'hz-audience': { className: 's-block s-block--hz' },
   'hz-directory': { className: 's-block s-block--hz' },
-  'hz-plans': { className: 's-block s-block--hz' },
   'hz-steps': { className: 's-block s-block--hz' },
   'hz-reviews': { className: 's-block s-block--hz' },
   'hz-faq': { className: 's-block s-block--hz' },
