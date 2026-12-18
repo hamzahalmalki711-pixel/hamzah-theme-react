@@ -17,6 +17,7 @@ import { fillComponentTranslations, type ComponentLang } from '../../lib/compone
 import { canSwitchScope } from '../../lib/storeSwitchers';
 import { useColorScheme, useIsDark } from '../../hooks/useColorScheme';
 import { useHydrated } from '../../hooks/useHydrated';
+import { useHzSettings, waUrl } from '../../lib/hz';
 
 /**
  * Theme layout — passed to `<TwilightProvider layout={ThemeLayout}>` in
@@ -225,7 +226,30 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
 
       <ImportantLinksSheet open={importantLinksOpen} onClose={() => setImportantLinksOpen(false)} />
 
+      <HzFloatWhatsapp pathname={pathname} />
+
       <GlobalModals />
     </>
+  );
+}
+
+/**
+ * Hamzah: floating WhatsApp button. Sits above the mobile bottom bar, and is hidden
+ * on phones on the product and cart pages so it never covers the buy button.
+ */
+function HzFloatWhatsapp({ pathname }: { pathname: string }) {
+  const hz = useHzSettings();
+  if (!hz.floatWhatsapp) return null;
+  const busy = /\/p\d+\/?$/.test(pathname) || /\/cart\/?$/.test(pathname);
+  return (
+    <a
+      href={waUrl(hz.whatsapp, 'السلام عليكم يا حمزة')}
+      className={`hz-float-wa${busy ? ' is-busy' : ''}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="واتساب"
+    >
+      <i className="sicon-whatsapp" aria-hidden="true" />
+    </a>
   );
 }
